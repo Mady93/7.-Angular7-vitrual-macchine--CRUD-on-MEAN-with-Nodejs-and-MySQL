@@ -1,0 +1,148 @@
+
+
+POST http://127.0.0.1:3000/employee/create HTTP/1.1
+Content-Type: application/json
+
+{
+"name": "andrea",
+"email": "andrea@yahoo.com",
+"designation": "manager",
+"phoneNumber": "0039/1111111111",
+"married": 0,
+"gender": "male"
+}
+
+#### 
+
+POST http://127.0.0.1:3000/employee/create HTTP/1.1
+Content-Type: application/json
+
+{
+"name": "pippo",
+"email": "pippo@gmail.com",
+"designation": "developer",
+"phoneNumber": "0039/3331011935",
+"married": 1,
+"gender": "male"
+}
+
+#### 
+
+POST http://127.0.0.1:3000/employee/create HTTP/1.1
+Content-Type: application/json
+
+{
+"name": "erica",
+"email": "erica@email.it",
+"designation": "assistent",
+"phoneNumber": "0039/2341945308",
+"married": 0,
+"gender": "female"
+}
+
+#### 
+
+POST http://127.0.0.1:3000/employee/create HTTP/1.1
+Content-Type: application/json
+
+{
+"name": "aaa",
+"email": "aaaa@email.it",
+"designation": "assistent",
+"phoneNumber": "0039/2300945308",
+"married": 0,
+"gender": "female"
+}
+
+
+
+
+
+
+
+
+
+#### 
+
+
+
+
+
+
+
+GET http://127.0.0.1:3000/employee/all HTTP/1.1
+
+
+
+
+
+
+
+####
+
+
+
+
+
+
+
+GET http://127.0.0.1:3000/employee/4/one HTTP/1.1
+
+
+
+
+
+
+
+####
+
+
+
+
+
+
+PUT http://127.0.0.1:3000/employee/4/update HTTP/1.1
+Content-Type: application/json
+
+{
+"name": "andrea",
+"email": "pippp@yahoo.com",
+"designation": "ladro",
+"phoneNumber": "0039/1111111101",
+"married": 1,
+"gender": "male"
+}
+
+
+
+
+
+
+####
+
+
+
+
+
+DELETE http://127.0.0.1:3000/employee/4/delete HTTP/1.1
+
+
+
+
+
+
+
+
+
+
+
+
+
+###
+
+
+GET http://127.0.0.1:3000/employee/checkPhoneNumber?id=1&num=0039/1111111111
+
+###
+
+GET http://127.0.0.1:3000/employee/checkEmail?email=andrea@yahoo.com

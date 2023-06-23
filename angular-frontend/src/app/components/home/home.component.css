@@ -1,0 +1,12 @@
+img {
+    background-size: cover;
+    width: max-content;
+    background-repeat: no-repeat;
+    height: max-content;
+}
+
+h1 {
+    color: rgb(255, 163, 3);
+    font-family: robot;
+    font-size: 25px;
+}

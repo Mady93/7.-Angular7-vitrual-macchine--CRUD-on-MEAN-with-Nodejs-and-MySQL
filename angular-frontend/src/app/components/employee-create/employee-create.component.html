@@ -1,0 +1,285 @@
+<div class="login-root">
+
+  <div class="box-root flex-flex flex-direction--column" style="min-height: 100vh;flex-grow: 1;">
+    <div class="loginbackground box-background--white padding-top--64">
+      <div class="loginbackground-gridContainer">
+        <div class="box-root flex-flex" style="grid-area: top / start / 8 / end;">
+          <div class="box-root"
+            style="background-image: linear-gradient(white 0%, rgb(247, 250, 252) 33%); flex-grow: 1;">
+          </div>
+        </div>
+        <div class="box-root flex-flex" style="grid-area: 4 / 2 / auto / 5;">
+          <div class="box-root box-divider--light-all-2 animationLeftRight tans3s" style="flex-grow: 1;">
+          </div>
+        </div>
+        <div class="box-root flex-flex" style="grid-area: 6 / start / auto / 2;">
+          <div class="box-root box-background--blue800" style="flex-grow: 1;"></div>
+        </div>
+        <div class="box-root flex-flex" style="grid-area: 7 / start / auto / 4;">
+          <div class="box-root box-background--blue animationLeftRight" style="flex-grow: 1;"></div>
+        </div>
+        <div class="box-root flex-flex" style="grid-area: 8 / 4 / auto / 6;">
+          <div class="box-root box-background--gray100 animationLeftRight tans3s" style="flex-grow: 1;"></div>
+        </div>
+        <div class="box-root flex-flex" style="grid-area: 2 / 15 / auto / end;">
+          <div class="box-root box-background--cyan200 animationRightLeft tans4s" style="flex-grow: 1;"></div>
+        </div>
+        <div class="box-root flex-flex" style="grid-area: 3 / 14 / auto / end;">
+          <div class="box-root box-background--blue animationRightLeft" style="flex-grow: 1;"></div>
+        </div>
+        <div class="box-root flex-flex" style="grid-area: 4 / 17 / auto / 20;">
+          <div class="box-root box-background--gray100 animationRightLeft tans4s" style="flex-grow: 1;"></div>
+        </div>
+        <div class="box-root flex-flex" style="grid-area: 5 / 14 / auto / 17;">
+          <div class="box-root box-divider--light-all-2 animationRightLeft tans3s" style="flex-grow: 1;">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="box-root padding-top--24 flex-flex flex-direction--column" style="flex-grow: 1; z-index: 9;">
+      <div class="box-root padding-top--48 padding-bottom--24 flex-flex flex-justifyContent--center">
+        <h1 style="color: violet; margin-top: -27px;">Stackwebapp</h1>
+        
+          
+        
+      </div>
+      <div class="formbg-outer">
+        <div class="formbg">
+
+
+          <div class="formbg-inner padding-horizontal--48">
+            <span class="padding-bottom--15">Create Employee</span>
+
+
+
+
+
+
+            <div class="content-img">
+              <img alt="Angular Logo" src="../../../assets/img/images.png">
+           </div>
+
+
+
+
+
+
+            <form id="stripe-login" [formGroup]="form" novalidate (ngSubmit)="submit(form)">
+
+
+              <div class="form-group">
+                <input type="text" class="form-control" placeholder="name" formControlName="name" [ngClass]="{
+              'is-invalid': form.get('name').invalid && form.get('name').dirty,
+              'is-valid': form.get('name').valid && form.get('name').dirty
+              }" />
+              </div>
+
+              <div *ngIf="!form.get('name').valid && (form.get('name').dirty || form.get('name').touched)"
+                [ngClass]="'error'">
+
+                <div *ngIf="form.get('name').errors['required'] && form.get('name').touched">
+                  Name is required!
+                </div>
+
+                <div *ngIf="form.get('name').errors['minlength'] && form.get('name').touched">
+                  <!-- name minimum lenghth is
+                                  {{form.get('name').errors['minlength'].requiredLength}}-->
+                </div>
+
+                <div *ngIf="form.get('name').errors['pattern'] && form.get('name').touched">
+                  <!-- name pattern is {{form.get('name').errors['pattern'].requiredPattern}}
+                                  <br>
+                                  Accept only letters from aA to zZ and empty spaces!-->
+                </div>
+              </div>
+
+
+
+
+
+
+
+              <div class="form-group">
+                <input type="email" class="form-control" (blur)="checkEmail(em)" placeholder="email" formControlName="email" [ngClass]="{
+                          'is-invalid': form.get('email').invalid && form.get('email').dirty,
+                          'is-valid': form.get('email').valid && form.get('email').dirty
+                          }" #em/>
+              </div>
+              <div *ngIf="!form.get('email').valid && (form.get('email').dirty || form.get('email').touched)"
+                [ngClass]="'error'">
+
+                <div *ngIf="form.get('email').errors['required'] && form.get('email').touched">
+                  Email is required!
+                </div>
+
+                <div *ngIf="form.get('email').errors?.customError">
+                  {{ form.get('email').errors.customError }}
+                </div>
+
+                <div *ngIf="form.get('email').errors['minlength'] && form.get('email').touched">
+                  <!-- email minimum lenghth is
+                                  {{form.get('email').errors['minlength'].requiredLength}}-->
+                </div>
+
+                <div *ngIf="form.get('email').errors['pattern'] && form.get('email').touched">
+                  <!-- email pattern is {{form.get('email').errors['pattern'].requiredPattern}}
+                                  <br>
+                                  Accept only letters from aA to zZ and empty spaces!-->
+                </div>
+              </div>
+
+
+
+              <div class="form-group">
+                <input type="text" class="form-control" placeholder="designation" formControlName="designation"
+                  [ngClass]="{
+                                          'is-invalid': form.get('designation').invalid && form.get('designation').dirty,
+                                          'is-valid': form.get('designation').valid && form.get('designation').dirty
+                                          }" />
+              </div>
+              <div
+                *ngIf="!form.get('designation').valid && (form.get('designation').dirty || form.get('designation').touched)"
+                [ngClass]="'error'">
+
+                <div *ngIf="form.get('designation').errors['required'] && form.get('designation').touched">
+                  Designation is required!
+                </div>
+
+                <div *ngIf="form.get('designation').errors['minlength'] && form.get('designation').touched">
+                  <!--designation minimum lenghth is
+                                  {{form.get('designation').errors['minlength'].requiredLength}}-->
+                </div>
+
+                <div *ngIf="form.get('designation').errors['pattern'] && form.get('designation').touched">
+                  <!--designation pattern is {{form.get('designation').errors['pattern'].requiredPattern}}
+                                  <br>
+                                  Enter only number 0-9!-->
+
+                </div>
+              </div>
+
+
+
+
+              <div class="form-group">
+                <input type="text" class="form-control" (blur)="checkPhone(phone)" placeholder="phoneNumber" formControlName="phoneNumber"
+                  [ngClass]="{
+            'is-invalid': form.get('phoneNumber').invalid && form.get('phoneNumber').dirty,
+            'is-valid': form.get('phoneNumber').valid && form.get('phoneNumber').dirty
+            }" #phone/>
+              </div>
+
+              <div
+                *ngIf="!form.get('phoneNumber').valid && (form.get('phoneNumber').dirty || form.get('phoneNumber').touched)"
+                [ngClass]="'error'">
+
+                <div *ngIf="form.get('phoneNumber').errors['required'] && form.get('phoneNumber').touched">
+                  Phone Number is required!
+                </div>
+
+                <div *ngIf="form.get('phoneNumber').errors?.customError">
+                  {{ form.get('phoneNumber').errors.customError }}
+                </div>
+
+                <div *ngIf="form.get('phoneNumber').errors['minlength'] && form.get('phoneNumber').touched">
+                  <!-- phoneNumber minimum lenghth is
+                                {{form.get('phoneNumber').errors['minlength'].requiredLength}}-->
+                </div>
+
+                <div *ngIf="form.get('phoneNumber').errors['pattern'] && form.get('phoneNumber').touched">
+                  <!-- phoneNumber pattern is {{form.get('phoneNumber').errors['pattern'].requiredPattern}}
+                                <br>
+                                Accept only letters from aA to zZ and empty spaces!-->
+                </div>
+              </div>
+
+
+
+
+
+
+              <div class="form-group">
+                
+                <input id="married" type="checkbox" formControlName="married" [ngClass]="{
+                            'is-invalid': form.get('married').invalid && form.get('married').dirty,
+                            'is-valid': form.get('married').valid && form.get('married').dirty
+                            }" />
+                <label style="display: inline-block; margin-left: 5px; color: #75777a" for="married">married</label>
+                <br>
+              </div>
+<!--               <div *ngIf="!form.get('married').valid && (form.get('married').dirty || form.get('married').touched)"
+                [ngClass]="'error'">
+
+                <div *ngIf="form.get('married').errors['required'] && form.get('married').touched">
+                  Married is required!
+                </div>
+              </div> -->
+
+
+
+
+
+
+
+
+              <div class="form-group">
+                <input type="text" class="form-control" placeholder="gender" formControlName="gender"
+                  [ngClass]="{
+            'is-invalid': form.get('gender').invalid && form.get('gender').dirty,
+            'is-valid': form.get('gender').valid && form.get('gender').dirty
+            }" />
+              </div>
+
+              <div
+                *ngIf="!form.get('gender').valid && (form.get('gender').dirty || form.get('gender').touched)"
+                [ngClass]="'error'">
+
+                <div *ngIf="form.get('gender').errors['required'] && form.get('gender').touched">
+                  Gender is required!
+                </div>
+
+                <div *ngIf="form.get('gender').errors['minlength'] && form.get('gender').touched">
+                  <!-- gender minimum lenghth is
+                                {{form.get('gender').errors['minlength'].requiredLength}}-->
+                </div>
+
+                <div *ngIf="form.get('gender').errors['pattern'] && form.get('gender').touched">
+                  <!-- gender pattern is {{form.get('gender').errors['pattern'].requiredPattern}}
+                                <br>
+                                Accept only letters from aA to zZ and empty spaces!-->
+                </div>
+              </div>
+
+
+
+
+
+
+
+
+              <div>
+
+                <div style="text-align: center;">
+                  <button style="width: 100%;" type="submit" class="btn btn-primary">Create</button>
+                </div>
+
+              </div>
+            </form>
+
+          </div>
+        </div>
+        <div class="footer-link padding-top--24">
+          <span>Would you like to see the employes? <a routerLink="/employee-list">Employes list</a></span>
+          <div class="listing padding-top--24 padding-bottom--24 flex-flex center-center">
+            <span><a href="#">© Stackwebapp</a></span>
+            <span><a href="#">Contact</a></span>
+            <span><a href="#">Privacy & terms</a></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="error">
+  <p>{{error|json}}</p>
+</div>

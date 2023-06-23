@@ -1,0 +1,44 @@
+<marquee scrollamount="20">
+  <h1>
+    Fake employes list
+  </h1>
+  
+</marquee>
+
+<div>
+  <!--<img src="{{path}}" style="width: 25%; position: relative; left: 50%; transform: translate(-50%); padding: 2%;">-->
+  <img style="width: 25%; position: relative; left: 50%; transform: translate(-50%);" alt="Angular Logo" src="../../../assets/img/globo.gif">
+</div>
+<table class="table">
+  <thead class="thead-dark">
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Name</th>
+      <th scope="col">Email</th>
+      <th scope="col">Designation</th>
+      <th scope="col">PhoneNumber</th>
+      <th scope="col">Married</th>
+      <th scope="col">Gender</th>
+      <th scope="col"></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let employee of employes">
+      <td scope="row">{{employee.emp_id}}</td>
+      <td scope="row"><a routerLink="/employee-edit/{{employee.emp_id}}">{{employee.name}}</a></td>
+      <td scope="row"><a routerLink="/employee-edit/{{employee.emp_id}}">{{employee.email}}</a></td>
+      <td scope="row"><a routerLink="/employee-edit/{{employee.emp_id}}">{{employee.designation}}</a></td>
+      <td scope="row"><a routerLink="/employee-edit/{{employee.emp_id}}">{{employee.phoneNumber}}</a></td>
+      <td scope="row"><a routerLink="/employee-edit/{{employee.emp_id}}">{{employee.married}}</a></td>
+      <td scope="row"><a routerLink="/employee-edit/{{employee.emp_id}}">{{employee.gender}}</a></td>
+      <td scope="row">
+        <input class="add" type="button" routerLink="/employee-edit/{{employee.emp_id}}" value="Edit" />
+        <input class="rem" type="button" (click)="deleteById(employee.emp_id)" value="Delete" />
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div *ngIf="error">
+  <p>{{error|json}}</p>
+</div>

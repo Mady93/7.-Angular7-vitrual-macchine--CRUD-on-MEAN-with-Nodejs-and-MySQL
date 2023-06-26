@@ -302,17 +302,18 @@ let deleteEmployeeById = (data, callback) => {
 };
 
 
+
 //controllo phoneNumber - angular form
 let checkPhoneNumber = (data, callback) => {
-
+// data --> i= insert; u=update
   let query;
   let params;
 
-  if (data.id != null){
+  if (data.id != null){ // update
   query = 'SELECT * FROM impiegati WHERE phoneNumber = ? AND emp_id != ?';
   params = [data.num, data.id];
 
-  }else{
+  }else{ // create
     query = 'SELECT * FROM impiegati WHERE phoneNumber = ?';
     params = [data.num];
   }

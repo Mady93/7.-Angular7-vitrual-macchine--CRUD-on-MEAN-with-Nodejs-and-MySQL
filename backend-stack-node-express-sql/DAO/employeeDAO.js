@@ -5,7 +5,67 @@ const async = require('async');
 
 
 
-let createEmployee = (dataToSet, callback) => {
+let checkDuplicate = (data, callback) => {
+
+  let query = "SELECT * FROM impiegati WHERE (email = ? OR phoneNumber = ?)";
+  if (data.emp_id) query+=" AND emp_id != ?";
+
+  let params = [data.email, data.phoneNumber, data.emp_id];
+
+  dbConfig.getDatabase().query(query, params, (err, results) => {
+    callback(err, results.length > 0);
+  });
+
+}
+
+let empOperation = (data, callback) => {
+
+  let query = "";
+  let values = [data.name, data.email, data.designation, data.phoneNumber, data.married ? 1 : 0, data.gender];
+  let status;
+
+
+  checkDuplicate(data, (err, ret) => {
+
+    if (err)
+    {
+      callback(err);
+      return;
+    }
+    
+    if (ret)
+    {
+      callback("email or phone number duplicated");
+      return;
+    }
+
+
+    if (data.emp_id)
+    {
+      //aggiorno
+      query = "UPDATE impiegati SET name = ?, email = ?, designation = ?, phoneNumber = ?, married = ?, gender = ? WHERE emp_id = ?";
+      values.push(data.emp_id);
+      status = util.statusMessage.DATA_CREATED;
+    }
+    else
+    {
+      //creo
+      query = "INSERT INTO impiegati (name, email, designation, phoneNumber, married, gender) VALUES (?, ?, ?, ?, ?, ?)";
+      status = util.statusMessage.DATA_UPDATED;
+    }
+
+    dbConfig.getDatabase().query(query, values, (err, results) => {
+      if (err) {
+        return callback(err);
+      }
+      callback(null, { statusCode: util.statusCode.TWO_ZERO_ONE, statusMessage: status });
+    });
+  });
+};
+
+
+
+/*let createEmployee = (dataToSet, callback) => {
   const { name, email, designation, phoneNumber, married, gender } = dataToSet;
 
   const checkDuplicateEmail = (email, callback) => {
@@ -85,7 +145,7 @@ let createEmployee = (dataToSet, callback) => {
       });
     });
   });
-};
+};*/
 
 
 
@@ -108,6 +168,7 @@ let getEmployees = (data, callback) => {
     callback(null, results);
   });
 };
+
 
 
 let getEmployeeById = (data, callback) => {
@@ -134,7 +195,7 @@ let getEmployeeById = (data, callback) => {
 
 
 
-let updateEmployeeById = (data, callback) => {
+/*let updateEmployeeById = (data, callback) => {
   const { emp_id, name, email, designation, phoneNumber, married, gender } = data;
 
   const checkEmployeeExistence = (emp_id, callback) => {
@@ -253,7 +314,7 @@ let updateEmployeeById = (data, callback) => {
       });
     }
   );
-};
+};*/
 
 
 
@@ -353,10 +414,11 @@ let checkEmail = (data, callback) => {
 
 module.exports = {
   getEmployees: getEmployees,
-  createEmployee: createEmployee,
+  //createEmployee: createEmployee,
   deleteEmployeeById: deleteEmployeeById,
-  updateEmployeeById: updateEmployeeById,
+  //updateEmployeeById: updateEmployeeById,
   getEmployeeById: getEmployeeById,
   checkPhoneNumber: checkPhoneNumber,
-  checkEmail: checkEmail
+  checkEmail: checkEmail,
+  empOperation: empOperation
 }

@@ -45,7 +45,7 @@ export class EmployeeCreateComponent implements OnInit {
           Validators.pattern("^0039\/[0-9]{10,10}$"),
         ]
       ],
-      married: ['',
+      married: ['0',
         [
           Validators.required,
         ]

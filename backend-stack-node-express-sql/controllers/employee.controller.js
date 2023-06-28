@@ -17,7 +17,8 @@ exports.create = (req, res) => {
                 "gender": req.body.gender
             };
 
-            employeeDAO.createEmployee(dataToSet, (err, dbData) => {
+            //employeeDAO.createEmployee(dataToSet, (err, dbData) => {
+            employeeDAO.empOperation(dataToSet, (err, dbData) => {
                 if (err) {
                     if (err.message === util.statusMessage.EMPL_WITH_EMAIL_EXIST) {
                         // Gestisci l'errore di duplicazione per email
@@ -135,7 +136,8 @@ exports.update = (req, res) => {
             gender: req.body.gender
           };
   
-          employeeDAO.updateEmployeeById(dataToSet, (err, dbData) => {
+          //employeeDAO.updateEmployeeById(dataToSet, (err, dbData) => {
+        employeeDAO.empOperation(dataToSet, (err, dbData) => {
             if (err) {
               if (err.statusMessage === util.statusMessage.EMPL_ID_NOT_FOUND) {
                 callback(null,{ 

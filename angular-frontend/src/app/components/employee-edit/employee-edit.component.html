@@ -218,11 +218,18 @@
 
 
               <div class="form-group">
-                <input type="text" class="form-control" placeholder="gender" formControlName="gender"
-                  [ngClass]="{
-            'is-invalid': form.get('gender').invalid && form.get('gender').dirty,
-            'is-valid': form.get('gender').valid && form.get('gender').dirty
-            }" />
+              
+            <input type="radio" id="male" name="gender" value="male"  formControlName="gender" [ngClass]="{
+              'is-invalid': form.get('gender').invalid && form.get('gender').dirty,
+              'is-valid': form.get('gender').valid && form.get('gender').dirty
+              }">
+            <label for="male" style="display: inline-block; margin-left: 5px; color: #75777a" for="married">male</label>
+           
+            <input style="margin-left: 15px;" type="radio" id="female" name="gender" value="female" formControlName="gender" [ngClass]="{
+              'is-invalid': form.get('gender').invalid && form.get('gender').dirty,
+              'is-valid': form.get('gender').valid && form.get('gender').dirty
+              }">
+            <label for="female" style="display: inline-block; margin-left: 5px; color: #75777a" for="married">female</label>
               </div>
 
               <div

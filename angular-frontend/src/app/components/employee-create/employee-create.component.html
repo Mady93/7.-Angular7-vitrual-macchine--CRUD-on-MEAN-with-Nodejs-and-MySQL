@@ -39,9 +39,9 @@
     <div class="box-root padding-top--24 flex-flex flex-direction--column" style="flex-grow: 1; z-index: 9;">
       <div class="box-root padding-top--48 padding-bottom--24 flex-flex flex-justifyContent--center">
         <h1 style="color: violet; margin-top: -27px;">Stackwebapp</h1>
-        
-          
-        
+
+
+
       </div>
       <div class="formbg-outer">
         <div class="formbg">
@@ -57,7 +57,7 @@
 
             <div class="content-img">
               <img alt="Angular Logo" src="../../../assets/img/images.png">
-           </div>
+            </div>
 
 
 
@@ -100,10 +100,11 @@
 
 
               <div class="form-group">
-                <input type="email" class="form-control" (blur)="checkEmail(em)" placeholder="email" formControlName="email" [ngClass]="{
+                <input type="email" class="form-control" (blur)="checkEmail(em)" placeholder="email"
+                  formControlName="email" [ngClass]="{
                           'is-invalid': form.get('email').invalid && form.get('email').dirty,
                           'is-valid': form.get('email').valid && form.get('email').dirty
-                          }" #em/>
+                          }" #em />
               </div>
               <div *ngIf="!form.get('email').valid && (form.get('email').dirty || form.get('email').touched)"
                 [ngClass]="'error'">
@@ -162,11 +163,11 @@
 
 
               <div class="form-group">
-                <input type="text" class="form-control" (blur)="checkPhone(phone)" placeholder="phoneNumber" formControlName="phoneNumber"
-                  [ngClass]="{
+                <input type="text" class="form-control" (blur)="checkPhone(phone)" placeholder="phoneNumber"
+                  formControlName="phoneNumber" [ngClass]="{
             'is-invalid': form.get('phoneNumber').invalid && form.get('phoneNumber').dirty,
             'is-valid': form.get('phoneNumber').valid && form.get('phoneNumber').dirty
-            }" #phone/>
+            }" #phone />
               </div>
 
               <div
@@ -199,7 +200,7 @@
 
 
               <div class="form-group">
-                
+
                 <input id="married" type="checkbox" formControlName="married" [ngClass]="{
                             'is-invalid': form.get('married').invalid && form.get('married').dirty,
                             'is-valid': form.get('married').valid && form.get('married').dirty
@@ -207,7 +208,7 @@
                 <label style="display: inline-block; margin-left: 5px; color: #75777a" for="married">married</label>
                 <br>
               </div>
-<!--               <div *ngIf="!form.get('married').valid && (form.get('married').dirty || form.get('married').touched)"
+              <!--               <div *ngIf="!form.get('married').valid && (form.get('married').dirty || form.get('married').touched)"
                 [ngClass]="'error'">
 
                 <div *ngIf="form.get('married').errors['required'] && form.get('married').touched">
@@ -223,15 +224,22 @@
 
 
               <div class="form-group">
-                <input type="text" class="form-control" placeholder="gender" formControlName="gender"
-                  [ngClass]="{
-            'is-invalid': form.get('gender').invalid && form.get('gender').dirty,
-            'is-valid': form.get('gender').valid && form.get('gender').dirty
-            }" />
+                
+                <input type="radio" id="male" name="gender" value="male"  formControlName="gender" [ngClass]="{
+                  'is-invalid': form.get('gender').invalid && form.get('gender').dirty,
+                  'is-valid': form.get('gender').valid && form.get('gender').dirty
+                  }">
+                <label for="male" style="display: inline-block; margin-left: 5px; color: #75777a" for="married">male</label>
+               
+                <input style="margin-left: 15px;" type="radio" id="female" name="gender" value="female" formControlName="gender" [ngClass]="{
+                  'is-invalid': form.get('gender').invalid && form.get('gender').dirty,
+                  'is-valid': form.get('gender').valid && form.get('gender').dirty
+                  }">
+                <label for="female" style="display: inline-block; margin-left: 5px; color: #75777a" for="married">female</label>
+
               </div>
 
-              <div
-                *ngIf="!form.get('gender').valid && (form.get('gender').dirty || form.get('gender').touched)"
+              <div *ngIf="!form.get('gender').valid && (form.get('gender').dirty || form.get('gender').touched)"
                 [ngClass]="'error'">
 
                 <div *ngIf="form.get('gender').errors['required'] && form.get('gender').touched">
@@ -274,12 +282,12 @@
             <span><a href="#">© Stackwebapp</a></span>
             <span><a href="#">Contact</a></span>
             <span><a href="#">Privacy & terms</a></span>
+          </div>
         </div>
       </div>
     </div>
   </div>
-</div>
 
-<div *ngIf="error">
-  <p>{{error|json}}</p>
-</div>
+  <div *ngIf="error">
+    <p>{{error|json}}</p>
+  </div>

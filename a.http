@@ -32,12 +32,12 @@ POST http://127.0.0.1:3000/employee/create HTTP/1.1
 Content-Type: application/json
 
 {
-"name": "erica",
-"email": "erica@email.it",
+"name": "erminio",
+"email": "ottone@email.it",
 "designation": "assistent",
-"phoneNumber": "0039/2341945308",
+"phoneNumber": "0039/3524173524",
 "married": 0,
-"gender": "female"
+"gender": "male"
 }
 
 #### 

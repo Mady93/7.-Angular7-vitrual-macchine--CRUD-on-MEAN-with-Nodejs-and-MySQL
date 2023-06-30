@@ -52,10 +52,7 @@ export class EmployeeCreateComponent implements OnInit {
       ],
       gender: ['',
         [
-          Validators.required,
-          Validators.pattern("[a-zA-Z\s]+$"),
-          Validators.minLength(4),
-          Validators.maxLength(6)
+          Validators.required
         ]
       ]
     });

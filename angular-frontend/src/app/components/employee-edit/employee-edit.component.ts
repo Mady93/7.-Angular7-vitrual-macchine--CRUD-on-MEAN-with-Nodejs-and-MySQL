@@ -49,11 +49,6 @@ export class EmployeeEditComponent implements OnInit {
 //italian pattern phone number: ^(?:\+(?:39\/|\d{2})|00(?:39\/|\d{4}))\d{10,10}$
 
 
-//                            pattern da migliorare perche non ancora perfetto:
-// only one / , only one + or 00, and numbers - international phone number 0-14 numbers:  "^(?:\+|00)((?:9[679]|8[035789]|6[789]|5[90]|42|3[578]|2[1-689])|9[0-58]|8[1246]|6[0-6]|5[1-8]|4[013-9]|3[0-469]|2[70]|7|1)(?:\W*\d){0,13}\d$"
-//  ^(\+|00)((?:9[679]|8[035789]|6[789]|5[90]|42|3[578]|2[1-689])|9[0-58]|8[1246]|6[0-6]|5[1-8]|4[013-9]|3[0-469]|2[70]|7|1)(?:\W*\d){0,13}\d$
-
-
 
 
     this.form = this.formBuilder.group({
@@ -90,10 +85,7 @@ export class EmployeeEditComponent implements OnInit {
     ],
     gender: ['',
       [
-      Validators.required,
-      Validators.pattern("[a-zA-Z\s]+$"),
-      Validators.minLength(4),
-      Validators.maxLength(6)
+      Validators.required
       ]
     ]
     });

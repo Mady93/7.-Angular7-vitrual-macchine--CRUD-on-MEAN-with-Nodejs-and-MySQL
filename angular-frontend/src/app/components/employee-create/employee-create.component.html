@@ -208,13 +208,7 @@
                 <label style="display: inline-block; margin-left: 5px; color: #75777a" for="married">married</label>
                 <br>
               </div>
-              <!--               <div *ngIf="!form.get('married').valid && (form.get('married').dirty || form.get('married').touched)"
-                [ngClass]="'error'">
-
-                <div *ngIf="form.get('married').errors['required'] && form.get('married').touched">
-                  Married is required!
-                </div>
-              </div> -->
+             
 
 
 
@@ -239,26 +233,7 @@
 
               </div>
 
-              <div *ngIf="!form.get('gender').valid && (form.get('gender').dirty || form.get('gender').touched)"
-                [ngClass]="'error'">
-
-                <div *ngIf="form.get('gender').errors['required'] && form.get('gender').touched">
-                  Gender is required!
-                </div>
-
-                <div *ngIf="form.get('gender').errors['minlength'] && form.get('gender').touched">
-                  <!-- gender minimum lenghth is
-                                {{form.get('gender').errors['minlength'].requiredLength}}-->
-                </div>
-
-                <div *ngIf="form.get('gender').errors['pattern'] && form.get('gender').touched">
-                  <!-- gender pattern is {{form.get('gender').errors['pattern'].requiredPattern}}
-                                <br>
-                                Accept only letters from aA to zZ and empty spaces!-->
-                </div>
-              </div>
-
-
+              
 
 
 

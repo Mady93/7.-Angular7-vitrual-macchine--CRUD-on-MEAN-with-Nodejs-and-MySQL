@@ -1,5 +1,4 @@
 let async = require('async');
-const { parseString } = require('xml2js');
 let util = require('../utilities/util');
 let employeeDAO = require('../DAO/employeeDAO');
 
@@ -7,7 +6,7 @@ let employeeDAO = require('../DAO/employeeDAO');
 
 exports.create = (req, res) => {
     async.auto({
-        employee: (cb) => {
+        employee: (callback) => {
             var dataToSet = {
                 "name": req.body.name,
                 "email": req.body.email,
@@ -17,25 +16,17 @@ exports.create = (req, res) => {
                 "gender": req.body.gender
             };
 
-            //employeeDAO.createEmployee(dataToSet, (err, dbData) => {
             employeeDAO.empOperation(dataToSet, (err, dbData) => {
-                if (err) {
-                    if (err.message === util.statusMessage.EMPL_WITH_EMAIL_EXIST) {
-                        // Gestisci l'errore di duplicazione per email
-                        cb(null, { "statusCode": util.statusCode.ONE_ZERO_ZERO, "statusMessage": err.message });
-                    } else if (err.message === util.statusMessage.EMPL_WITH_PHONE_EXIST) {
-                        // Gestisci l'errore di duplicazione di phoneNumber
-                        cb(null, { "statusCode": util.statusCode.ONE_ZERO_ZERO, "statusMessage": err.message });
-                    } else if (err.message === util.statusMessage.EMPL_BOUTH_EXIST) {
-                        // Gestisci l'errore di duplicazione per phoneNumber ed email
-                        cb(null, { "statusCode": util.statusCode.ONE_ZERO_ZERO, "statusMessage": err.message });
-                    } else {
-                        cb(null, { "statusCode": util.statusCode.FOUR_ZERO_ONE, "statusMessage": util.statusMessage.UNAUTHORIZED });
-                    }
+          
+                if (err)
+                {
+                    callback(null,{ 
+                        statusCode: util.statusCode.ONE_ZERO_ZERO,
+                        statusMessage: err,
+                    });
                     return;
                 }
-
-                cb(null, { "statusCode": util.statusCode.TWO_ZERO_ONE, "statusMessage": util.statusMessage.DATA_CREATED, "result": dataToSet });
+                callback(null, { "statusCode": util.statusCode.TWO_ZERO_ONE, "statusMessage": util.statusMessage.DATA_CREATED, "result": dataToSet });
             });
         }
     }, (err, response) => {
@@ -52,7 +43,7 @@ exports.findAll = (req, res) => {
                 employeeDAO.getEmployees({}, (err, dbData) => {
                     if (err) {
 
-                        if (err.statusMessage === util.statusMessage.EMPLOYEES_NOT_FOUND) {
+                        if (err.statusCode === util.statusCode.FOUR_ZERO_FOUR) {
                             callback(null,{
                                 statusCode: util.statusCode.FOUR_ZERO_FOUR,
                                 statusMessage: util.statusMessage.EMPLOYEES_NOT_FOUND
@@ -91,9 +82,9 @@ exports.findOne = (req, res) => {
 
                 employeeDAO.getEmployeeById(dataToGet, (err, dbData) => {
                     if (err) {
-                        if (err.statusMessage === util.statusMessage.EMPL_ID_NOT_FOUND) {
+                        if (err.statusCode === util.statusCode.FOUR_ZERO_FOUR) {
                             cb(null,{
-                                statusCode: err.statusCode,
+                                statusCode: util.statusCode.FOUR_ZERO_FOUR,
                                 statusMessage: util.statusMessage.EMPL_ID_NOT_FOUND,
                             });
                         } else {
@@ -136,36 +127,17 @@ exports.update = (req, res) => {
             gender: req.body.gender
           };
   
-          //employeeDAO.updateEmployeeById(dataToSet, (err, dbData) => {
         employeeDAO.empOperation(dataToSet, (err, dbData) => {
-            if (err) {
-              if (err.statusMessage === util.statusMessage.EMPL_ID_NOT_FOUND) {
+           
+            if (err)
+            {
                 callback(null,{ 
-                    statusCode: util.statusCode.FOUR_ZERO_FOUR,
-                    statusMessage: util.statusMessage.EMPL_ID_NOT_FOUND,
-                     });
-
-              } else if (err.statusMessage === util.statusMessage.EMPL_WITH_EMAIL_EXIST) {
-                // Gestisci l'errore di duplicazione per email
-                callback(null, { 
-                    statusCode: util.statusCode.ONE_ZERO_ZERO, 
-                    statusMessage: util.statusMessage.EMPL_WITH_EMAIL_EXIST });
-
-              } else if (err.statusMessage === util.statusMessage.EMPL_WITH_PHONE_EXIST) {
-                // Gestisci l'errore di duplicazione di phoneNumber
-                callback(null, { 
-                    statusCode: util.statusCode.ONE_ZERO_ZERO, 
-                    statusMessage: util.statusMessage.EMPL_WITH_PHONE_EXIST 
+                    statusCode: util.statusCode.ONE_ZERO_ZERO,
+                    statusMessage: err,
                 });
-
-              } else{ err.statusMessage === util.statusMessage.EMPL_BOUTH_EXIST 
-                // Gestisci l'errore di duplicazione per phoneNumber ed email
-                callback(null, { statusCode: util.statusCode.ONE_ZERO_ZERO, 
-                    statusMessage: util.statusMessage.EMPL_BOUTH_EXIST 
-                });
-              }
-              return;
+                return;
             }
+
             callback(null, { statusCode: util.statusCode.TWO_ZERO_ONE, 
                 statusMessage: util.statusMessage.DATA_UPDATED, 
                 "result": dataToSet 
@@ -189,31 +161,23 @@ exports.delete = (req, res) => {
     async.auto(
         {
             removeEmployee: (callback) => {
-                if (!emp_id) {
-                    const errorResponse = {
-                        statusCode: util.statusCode.FOUR_ZERO_FOUR,
-                        statusMessage: util.statusMessage.EMPL_ID_NOT_FOUND,
-                    };
-                    callback(errorResponse);
-                    return;
-                }
-
+            
                 const employee = {
                     emp_id: emp_id,
                 };
 
                 employeeDAO.deleteEmployeeById(employee, (err, dbData) => {
                     if (err) {
-                        if (err.statusMessage === util.statusMessage.EMPL_ID_NOT_FOUND) {
+                        if (err.statusCode === util.statusCode.FOUR_ZERO_FOUR) {
                             const errorResponse = {
                                 statusCode: util.statusCode.FOUR_ZERO_FOUR,
-                                statusMessage: err.statusMessage,
+                                statusMessage: util.statusMessage.EMPL_ID_NOT_FOUND,
                             };
                             callback(errorResponse);
                         } else {
                             const errorResponse = {
-                                "statusCode": util.statusCode.FIVE_ZERO_ZERO,
-                                "statusMessage": util.statusMessage.INTERNAL_SERVER_ERROR,
+                                statusCode: util.statusCode.FIVE_ZERO_ZERO,
+                                statusMessage: util.statusMessage.INTERNAL_SERVER_ERROR,
                             };
                             callback(errorResponse);
                         }
@@ -221,8 +185,8 @@ exports.delete = (req, res) => {
                     }
 
                     const successResponse = {
-                        "statusCode": util.statusCode.TWO_ZERO_ONE,
-                        "statusMessage": util.statusMessage.DELETE_DATA,
+                        statusCode: util.statusCode.TWO_ZERO_ONE,
+                        statusMessage: util.statusMessage.DELETE_DATA,
                     };
                     callback(null, successResponse);
                 });
@@ -230,7 +194,6 @@ exports.delete = (req, res) => {
         },
         (err, response) => {
             if (err) {
-                //res.status(err.statusCode).send(err.statusMessage);
                 res.status(err.statusCode).send({"statusCode": err.statusCode, "statusMessage": err.statusMessage});
                 return;
             }
